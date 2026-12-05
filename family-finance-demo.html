@@ -3,439 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="家計小屋的家庭記帳與投資管理操作原型">
-<title>家計小屋｜操作原型</title>
+<meta name="description" content="家計小屋家庭記帳與投資管理操作畫面的唯讀展示">
+<title>家計小屋｜操作畫面展示</title>
 <style>
 :root{color-scheme:light;--bg:#f2f5f1;--panel:#fff;--ink:#1d332a;--muted:#52665c;--line:#dce7df;--brand:#235d48;--sidebar:#172f27;--pale:#e9f3ec;--positive:#216348;--negative:#9a412e;--radius:16px}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Microsoft JhengHei",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #68aa89;outline-offset:3px}button:disabled{opacity:.55;cursor:default}
 aside{width:254px;background:var(--sidebar);color:#fff;padding:23px 15px;position:fixed;inset:0 auto 0 0;overflow-y:auto;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:4px 6px 23px;border-bottom:1px solid #385147;margin-bottom:16px}.logo{width:42px;height:42px;display:grid;place-items:center;border:1px solid #648e79;border-radius:12px;background:#315646;font-size:25px}.brand strong{font-size:20px;display:block;line-height:1.25}.brand small{font-size:11px;color:#b5cfbf;letter-spacing:.12em}.group{color:#a9c5b6;font-size:13px;margin:17px 10px 6px;font-weight:700;letter-spacing:.08em}.nav{width:100%;display:flex;align-items:center;text-align:left;gap:10px;border:0;background:transparent;color:#e2eee7;padding:9px 10px;border-radius:8px;margin:2px 0;font-size:14px;line-height:1.4}.nav span{min-width:16px;text-align:center;color:#adcfbb}.nav:hover{background:#264a3a}.nav[aria-current=page]{background:#365e4c;color:#fff;font-weight:700;box-shadow:inset 3px 0 #a5d1b7}.sidefoot{margin-top:auto;padding:17px 10px 0;color:#c3dbce;font-size:13px}.sidefoot span{display:block;border-top:1px solid #385147;padding-top:13px}
 main{margin-left:254px;max-width:1700px;min-height:100vh;padding:28px clamp(22px,3.1vw,54px) 48px}.topline,.heading,.section-head,.toolbar,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.topline{padding:0 0 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}.crumb{font-weight:650}.back-link{color:var(--brand);font-weight:650;text-underline-offset:3px}.demo{font-size:13px;padding:4px 10px;background:#e4efe7;color:#315c47;border-radius:999px}.menu{display:none}.heading{align-items:flex-end;margin:23px 0 21px}.heading h1{margin:0;font-size:clamp(27px,4vw,38px);letter-spacing:-.035em;line-height:1.22}.heading p{color:var(--muted);margin:8px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--brand);background:var(--brand);color:white;padding:9px 15px;border-radius:9px;font-weight:650;font-size:14px;min-height:41px}.btn:hover{filter:brightness(.94)}.btn.secondary{background:white;color:var(--brand);border-color:#b9cec0}.btn.quiet{background:var(--pale);color:var(--brand);border-color:transparent}.btn.small{min-height:34px;padding:5px 10px}.btn.danger{color:var(--negative);border-color:#e5cac3;background:white}.note{background:#e7f0e9;border:1px solid #d8e6da;color:#3e5e4d;border-radius:10px;padding:9px 13px;margin:0 0 21px;font-size:14px}.note b{margin-right:9px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:19px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}.card{padding:16px;min-width:0}.card.primary{background:#dfede3;border-color:#cfe2d5}.card .label{font-size:14px;color:var(--muted);font-weight:650;display:flex;justify-content:space-between;gap:4px}.card .amount{font-size:clamp(19px,2.25vw,31px);font-weight:700;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:7px 0 2px;overflow-wrap:anywhere}.card small{color:var(--muted);font-size:13px}.card .btn{margin-top:9px}.panel{padding:18px 20px;margin-bottom:17px;min-width:0}.section-head{margin:0 0 13px}.section-head h2,.panel h2{font-size:19px;margin:0;font-weight:750}.section-head p{margin:3px 0 0}.panel .grid{margin:0}.panel .card{background:#f7faf7}.panel .grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.muted{color:var(--muted);font-size:14px}.split{display:grid;grid-template-columns:1fr 1.35fr;gap:17px}.split .panel{min-width:0}.positive{color:var(--positive)}.negative{color:var(--negative)}.toolbar{justify-content:flex-start;margin:0 0 14px}.toolbar label{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:14px}.table-wrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:middle}th{background:#edf4ee;color:#405a4c;white-space:nowrap;font-weight:700}td{white-space:nowrap}td:last-child:has(.actions){min-width:130px}tr:last-child td{border-bottom:0}tbody tr:hover{background:#f7faf7}.empty{padding:22px;text-align:center;color:var(--muted)}.chip{border-radius:999px;padding:3px 8px;font-size:13px;background:var(--pale);color:var(--brand)}.chip.warm{background:#f8eee4;color:#80512f}.meter{height:9px;background:#e6eee7;border-radius:99px;overflow:hidden;margin:7px 0}.meter i{display:block;height:100%;background:#458364;border-radius:99px}.meter i.over{background:#ab563d}.allocation-row{display:flex;justify-content:space-between;gap:10px;font-size:14px}.allocation-row+ .meter{margin-bottom:12px}.legend{justify-content:flex-start;color:var(--muted);font-size:13px}.legend i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:2px;background:#35785b}.legend span:nth-child(2) i{background:#b98556}.canvas{display:block;width:100%;height:185px}.subline{font-size:12px;color:var(--muted);display:block;margin-top:3px}
-label.field{display:grid;gap:5px;font-size:14px;color:#355446;font-weight:650;min-width:0}input,select,textarea{min-width:0;width:100%;border:1px solid #bccfc2;border-radius:8px;padding:8px 9px;background:#fff;color:var(--ink);min-height:40px;accent-color:var(--brand)}.toolbar select,.toolbar input{width:auto;max-width:100%}td input{min-width:92px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.wide{grid-column:1/-1}.check{display:flex;align-items:center;gap:9px;font-size:14px}.check input{width:17px;min-height:auto}.form-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.error{color:var(--negative);margin:10px 0 0;font-size:14px}.error:empty{display:none}dialog{border:1px solid var(--line);border-radius:18px;color:var(--ink);width:min(570px,calc(100vw - 28px));padding:0;max-height:90vh;box-shadow:0 20px 70px #13291e42}dialog::backdrop{background:#13271d88}dialog form{padding:22px}dialog h2{margin:0;font-size:22px}.dismiss{background:none;border:0;color:var(--muted);font-size:25px;width:38px;height:38px;border-radius:8px}.dismiss:hover{background:var(--pale)}.toast{position:fixed;bottom:18px;right:20px;background:var(--sidebar);color:white;padding:10px 16px;border-radius:10px;z-index:8;max-width:calc(100% - 40px)}.toast:empty{display:none}.settings-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.settings-row:last-child{border-bottom:0}.settings-row strong{display:block}
+
+.topline{align-items:center}
+.topline a{color:var(--brand);font-weight:700;text-underline-offset:3px}
+.nav{text-decoration:none}
+main{scroll-margin-top:16px}
+.view{display:none;scroll-margin-top:18px}
+.view#overview,.view:target{display:block}
+main:has(.view:target) .view#overview:not(:target){display:none}
+body:not(:has(.view:target)) .nav[href="#overview"],
+body:has(#overview:target) .nav[href="#overview"],
+body:has(#records:target) .nav[href="#records"],
+body:has(#budgets:target) .nav[href="#budgets"],
+body:has(#portfolio:target) .nav[href="#portfolio"],
+body:has(#holdings:target) .nav[href="#holdings"],
+body:has(#trades:target) .nav[href="#trades"],
+body:has(#quotes:target) .nav[href="#quotes"],
+body:has(#research:target) .nav[href="#research"],
+body:has(#plans:target) .nav[href="#plans"],
+body:has(#compare:target) .nav[href="#compare"],
+body:has(#dividends:target) .nav[href="#dividends"]{background:#365e4c;color:#fff;font-weight:700;box-shadow:inset 3px 0 #a5d1b7}
+.read-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.read-values div{background:#f7faf7;border:1px solid var(--line);border-radius:9px;padding:11px}
+.read-values dt{font-size:14px;color:var(--muted)}
+.read-values dd{margin:4px 0 0;font-weight:700}
+.illustration{margin:10px 0}
+.month-bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:0;padding:0;list-style:none}
+.month-bars li{display:grid;text-align:center;gap:3px;font-size:13px;color:var(--muted)}
+.bars{height:100px;display:flex;align-items:end;justify-content:center;gap:3px;border-bottom:1px solid var(--line)}
+.bars i{display:block;height:var(--bar-height);width:min(28%,15px);background:#35785b;border-radius:2px 2px 0 0}
+.bars i+ i{background:#b98556}
 @media(max-width:1150px){aside{width:224px}main{margin-left:224px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr 1fr}}
-@media(max-width:780px){aside{width:min(280px,88vw);transform:translateX(-104%);visibility:hidden;transition:transform .18s}body.menu-open aside{transform:translateX(0);visibility:visible}body.menu-open .veil{position:fixed;inset:0;background:#142c2355;z-index:4}main{margin:0;padding:15px 14px 28px}.menu{display:inline-block}.heading{margin:17px 0}.panel{padding:15px 12px}.split{grid-template-columns:1fr;gap:0}.grid{gap:9px}.card{padding:11px}.card .amount{font-size:clamp(18px,5vw,26px)}}
-@media(max-width:470px){.panel .grid.three{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.topline{font-size:13px}.note{font-size:13px}.settings-row{align-items:flex-start;flex-direction:column}.toolbar label{width:100%;justify-content:space-between}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:780px){aside{position:static;width:auto;overflow:visible;padding:13px 14px}.brand{padding:0 0 9px;margin:0}.group{margin:9px 3px 4px}.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.nav{padding:7px 5px;gap:3px;font-size:13px;overflow-wrap:anywhere}.nav span{display:none}.sidefoot{display:none}main{margin:0;padding:14px}.heading{margin:15px 0}.panel{padding:15px 12px}.split{grid-template-columns:1fr;gap:0}.grid{gap:9px}.card{padding:11px}.card .amount{font-size:clamp(18px,5vw,26px)}}
+@media(max-width:470px){.panel .grid.three{grid-template-columns:1fr}.read-values{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="veil" id="veil"></div>
-<aside id="sidebar"><div class="brand"><div class="logo" aria-hidden="true">⌂</div><div><strong>家計小屋</strong><small>FAMILY FINANCE</small></div></div><nav id="nav" aria-label="主要功能"></nav><div class="sidefoot"><span>示範帳本 · 瀏覽器本機儲存</span></div></aside>
-<main><div class="topline"><div class="actions"><button id="menu" class="btn quiet small menu" aria-controls="sidebar" aria-expanded="false">☰ 選單</button><span class="crumb" id="crumb"></span></div><div class="actions"><a class="back-link" href="./family-finance-system.html">返回作品介紹</a><span class="demo">模擬資料</span></div></div><div id="page"></div></main>
-<dialog id="dialog" aria-labelledby="dialog-title"><form id="editor"></form></dialog><div id="toast" class="toast" role="status"></div>
-<script>
-'use strict';
-const KEY='family-finance-nancy-prototype-v1';
-const $=selector=>document.querySelector(selector);
-const groups=['家庭','個人','待分類'];
-const categories=['餐飲','交通','居家','教育','其他'];
-const currencies=['TWD','USD','JPY','EUR','SGD'];
-const assetTypes=['台股／ETF','海外股票／ETF','基金','黃金','外幣','其他'];
-const pages={
- overview:['家庭記帳','家庭財務總覽','總覽','⌂','查看本月收支、預算使用和家庭投資。'],
- records:['家庭記帳','收支記錄','收支記錄','↕','新增收入與生活支出，依月份查看明細。'],
- budgets:['家庭記帳','預算管理','預算管理','▤','按支出類別設定每月預算，追蹤已用與剩餘金額。'],
- portfolio:['理財投資','家庭／個人投資總覽','家庭／個人投資總覽','◇','按帳本查看投資部位與最近三年的年末資產。'],
- holdings:['理財投資','投資管理','投資管理','▥','查看持有成本、參考市值與未實現損益。'],
- trades:['理財投資','投資交易明細／已實現損益','交易明細／已實現損益','⇄','在同一張表查詢買進與賣出，並依帳本、帳戶和代碼篩選。'],
- quotes:['理財投資','全球股價更新','股價更新','↻','手動調整示範參考價與匯率，更新持倉估值。'],
- research:['理財投資','投資研究','投資研究','∿','試看持有標的與參考指數的示範走勢。'],
- plans:['理財投資','定期扣款核對','定期扣款核對','◷','記錄每月預計扣款，並手動確認本月扣款。'],
- compare:['理財投資','損益／定存比較','損益／定存比較','≋','輸入相同本金，比較假設投資報酬率與定存利率。'],
- dividends:['理財投資','股利／基金配息','股利／基金配息','▧','登記原幣實收金額，確認後計入該幣別的現金。'],
- settings:['設定','系統設定與備份','系統設定與備份','⚙','匯出目前的示範帳本，或還原操作原型的初始資料。']
-};
-const date=new Date();
-const dateFormat=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-const today=dateFormat(date), month=today.slice(0,7), year=date.getFullYear();
-const inMonth=day=>month+'-'+String(Math.min(day,date.getDate())).padStart(2,'0');
-const numberFmt=new Intl.NumberFormat('zh-TW',{maximumFractionDigits:2});
-const num=x=>numberFmt.format(x);
-const twd=x=>'NT$ '+num(x);
-const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-const seed=()=>({
- records:[
- {id:'r1',date:inMonth(1),kind:'收入',category:'薪資',amount:52000,note:'示範薪資'},
- {id:'r2',date:inMonth(3),kind:'支出',category:'居家',amount:12000,note:'房租'},
- {id:'r3',date:inMonth(6),kind:'支出',category:'餐飲',amount:3280,note:'餐費與採買'},
- {id:'r4',date:inMonth(8),kind:'支出',category:'交通',amount:1250,note:'交通費'}
- ],
- budgets:{[month]:{餐飲:8000,交通:3500,居家:16000}},
- trades:[
- {id:'t1',date:inMonth(2),side:'買進',group:'家庭',account:'示範券商 A',code:'0050',name:'元大台灣50',type:assetTypes[0],currency:'TWD',quantity:500,price:100,fx:1,fee:30,tax:0},
- {id:'t2',date:inMonth(3),side:'買進',group:'個人',account:'示範券商 B',code:'2330',name:'台積電',type:assetTypes[0],currency:'TWD',quantity:20,price:950,fx:1,fee:20,tax:0},
- {id:'t3',date:inMonth(4),side:'買進',group:'個人',account:'示範券商 B',code:'DEMO-US',name:'海外股票示範',type:assetTypes[1],currency:'USD',quantity:8,price:120,fx:32,fee:32,tax:0},
- {id:'t4',date:inMonth(5),side:'賣出',group:'家庭',account:'示範券商 A',code:'0050',name:'元大台灣50',type:assetTypes[0],currency:'TWD',quantity:50,price:105,fx:1,fee:10,tax:5}
- ],
- quotes:{'0050|TWD':{price:106,fx:1,date:today},'2330|TWD':{price:1020,fx:1,date:today},'DEMO-US|USD':{price:126,fx:32.2,date:today}},
- dividends:[{id:'d1',date:inMonth(3),group:'家庭',account:'示範券商 A',code:'0050',currency:'TWD',amount:450,fx:1,posted:true}],
- plans:[{id:'p1',code:'0050',name:'元大台灣50',group:'家庭',account:'示範銀行 A',day:10,amount:3000,confirmed:{}}],
- snapshots:{[year-1]:{cash:118000,invest:94000,other:0,note:'模擬年末餘額'}},
- corrections:[]
-});
-let state=seed(), saved=true;
-try{const raw=localStorage.getItem(KEY);if(raw)state=JSON.parse(raw)}catch{saved=false}
-let active='overview', viewMonth=month, tradeFilters={side:'全部',group:'全部',account:'全部',code:''}, holdingGroup='全部', researchCode='';
-let comparison={principal:100000,years:3,investment:5,deposit:1.6}, toastTimer;
-const notify=message=>{clearTimeout(toastTimer);$('#toast').textContent=message;toastTimer=setTimeout(()=>$('#toast').textContent='',3500)};
-function save(message){
- try{localStorage.setItem(KEY,JSON.stringify(state));saved=true}catch{saved=false}
- render();notify(saved?message:message+'。瀏覽器無法保存，本次變更只保留到頁面關閉。');
-}
-const button=(label,action,data='',kind='')=>'<button type="button" class="btn '+kind+'" data-action="'+esc(action)+'" data-id="'+esc(data)+'">'+esc(label)+'</button>';
-const card=(label,value,desc='',style='',icon='',action='')=>'<article class="card '+style+'"><div class="label">'+esc(label)+'<span aria-hidden="true">'+esc(icon)+'</span></div><div class="amount">'+esc(value)+'</div>'+(desc?'<small>'+esc(desc)+'</small>':'')+action+'</article>';
-const table=(headers,rows,empty='目前沒有符合條件的資料')=>'<div class="table-wrap" tabindex="0" role="region" aria-label="'+esc(headers.join('、'))+'"><table><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join(''):'<tr><td class="empty" colspan="'+headers.length+'">'+esc(empty)+'</td></tr>')+'</tbody></table></div>';
-const panel=(title,content,action='',subtitle='')=>'<section class="panel"><div class="section-head"><div><h2>'+esc(title)+'</h2>'+(subtitle?'<p class="muted">'+esc(subtitle)+'</p>':'')+'</div>'+action+'</div>'+content+'</section>';
-const metrics=cards=>'<div class="grid">'+cards.join('')+'</div>';
-const chip=(v,kind='')=>'<span class="chip '+kind+'">'+esc(v)+'</span>';
-const signed=x=>'<span class="'+(x<0?'negative':'positive')+'">'+esc((x>0?'+':'')+twd(x))+'</span>';
-const options=(choices,selected)=>choices.map(item=>'<option'+(item===selected?' selected':'')+'>'+esc(item)+'</option>').join('');
-const select=(name,label,choices,value)=>'<label>'+esc(label)+' <select name="'+name+'" data-filter="'+name+'">'+options(choices,value)+'</select></label>';
-const monthInput=()=>'<label>月份 <input type="month" data-filter="month" value="'+esc(viewMonth)+'"></label>';
-const quoteKey=t=>t.code+'|'+t.currency;
-const holdingKey=t=>JSON.stringify([t.group,t.account,t.code]);
-function calculate(trades){
- const positions=new Map(), realized=new Map();
- for(const t of [...trades].sort((a,b)=>a.date.localeCompare(b.date))){
-  const key=holdingKey(t);
-  let h=positions.get(key);
-  if(!h){h={...t,key,quantity:0,cost:0,lastPrice:t.price,lastFx:t.fx};positions.set(key,h)}
-  if(h.currency!==t.currency)throw Error('同一帳本與證券帳戶的同一代碼須使用同一交易幣別。');
-  const gross=t.quantity*t.price*t.fx;
-  if(t.side==='買進'){h.quantity+=t.quantity;h.cost+=gross+t.fee+t.tax}
-  else{
-   if(t.quantity-h.quantity>1e-8)throw Error('賣出數量超過該交易日的可用持倉。請確認日期、帳本與證券帳戶。');
-   const cost=h.cost*(t.quantity/h.quantity);
-   h.quantity-=t.quantity;h.cost-=cost;
-   if(h.quantity<1e-8){h.quantity=0;h.cost=0}
-   realized.set(t.id,gross-t.fee-t.tax-cost);
-  }
-  if(!Number.isFinite(h.quantity)||!Number.isFinite(h.cost)||!Number.isFinite(gross))throw Error('交易數值超過可計算範圍。');
-  h.lastPrice=t.price;h.lastFx=t.fx;h.name=t.name;h.type=t.type;
- }
- const holdings=[...positions.values()].filter(h=>h.quantity>0).map(h=>{
-  const q=state.quotes[quoteKey(h)], value=h.quantity*(q?.price??h.lastPrice)*(q?.fx??h.lastFx);
-  return {...h,q,value,profit:value-h.cost};
- });
- return {holdings,realized};
-}
-const total=(list,key)=>list.reduce((sum,row)=>sum+row[key],0);
-const sumRecords=(m,kind,category)=>total(state.records.filter(r=>r.date.startsWith(m)&&r.kind===kind&&(!category||r.category===category)),'amount');
-const reference=()=>calculate(state.trades);
-function portfolioCards(holdings){
- return metrics([...groups.map((g,i)=>{const list=holdings.filter(h=>h.group===g);return card(g==='待分類'?g:g+'投資',twd(total(list,'value')),list.length+' 筆持有','','⌂◇○'[i])}),card('合計參考市值',twd(total(holdings,'value')),'依示範參考價換算','primary','≋')]);
-}
-function recordTable(records,edit=false){
- return table(['日期','收支','類別','說明','金額（TWD）',...(edit?['操作']:[])],records.map(r=>[esc(r.date),chip(r.kind,r.kind==='支出'?'warm':''),esc(r.category),esc(r.note||'—'),signed(r.amount*(r.kind==='收入'?1:-1)),...(edit?['<div class="actions">'+button('編輯','record',r.id,'small quiet')+button('刪除','delete-record',r.id,'small danger')+'</div>']:[])]));
-}
-function overview(){
- const {holdings}=reference(), income=sumRecords(month,'收入'), spending=sumRecords(month,'支出');
- const net=income-spending, value=total(holdings,'value');
- const allocations=[...groups.map(g=>[g,total(holdings.filter(h=>h.group===g),'value')])];
- const budgetTotal=Object.values(state.budgets[month]??{}).reduce((a,b)=>a+b,0);
- return metrics([card('投資參考市值',twd(value),'家庭、個人與待分類','primary','◇'),card('本月收入',twd(income),'記帳收入','','↗'),card('本月生活支出',twd(spending),'不含投資買進','','↘'),card('本月收支結餘',twd(net),'收入減生活支出',net<0?'negative':'','≈')])+
- panel('家庭／個人投資快覽',portfolioCards(holdings),button('查看投資總覽','page','portfolio','secondary small'))+
- '<div class="split">'+panel('投資配置',
- allocations.map(([g,v])=>'<div class="allocation-row"><span>'+g+'</span><strong>'+twd(v)+'</strong></div><div class="meter"><i style="width:'+(value?v/value*100:0)+'%"></i></div>').join('')+'<p class="muted">本月支出 '+twd(spending)+' ／ 預算 '+twd(budgetTotal)+'</p>')+
- panel('最近六個月收支趨勢','<canvas class="canvas" id="cashChart" role="img" aria-label="最近六個月收入與支出長條圖"></canvas><div class="legend"><span><i></i>收入</span><span><i></i>支出</span></div>')+'</div>'+
- panel('最近收支',recordTable([...state.records].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5)),button('查看收支','page','records','secondary small'));
-}
-function records(){
- const rows=state.records.filter(r=>r.date.startsWith(viewMonth)).sort((a,b)=>b.date.localeCompare(a.date));
- const income=sumRecords(viewMonth,'收入'), spending=sumRecords(viewMonth,'支出');
- return metrics([card('收入',twd(income)),card('支出',twd(spending)),card('結餘',twd(income-spending),'','primary'),card('記錄筆數',rows.length+' 筆')])+
- panel('收支明細','<div class="toolbar">'+monthInput()+'</div>'+recordTable(rows,true));
-}
-function budgets(){
- const budgets=state.budgets[viewMonth]??{};
- return panel('每月支出預算','<div class="toolbar">'+monthInput()+'</div>'+table(['類別','預算','已用','剩餘','使用率','操作'],categories.map(c=>{
- const cap=budgets[c], used=sumRecords(viewMonth,'支出',c), pct=cap?used/cap*100:0;
- return [c,cap?twd(cap):'尚未設定',twd(used),cap?signed(cap-used):'—',cap?'<div class="meter"><i class="'+(pct>100?'over':'')+'" style="width:'+Math.min(100,pct)+'%"></i></div>'+num(pct)+'%':'—',button('調整預算','budget',c,'small quiet')];
- })));
-}
-function holdingsTable(holdings,actions=false){
- return table(['投資標的','帳本／證券帳戶','持有數量','成本（TWD）','參考市值（TWD）','未實現損益',...(actions?['操作']:[])],holdings.map(h=>[
- '<strong>'+esc(h.name)+'</strong><span class="subline">'+esc(h.code+' · '+h.type)+'</span>',
- esc(h.group)+'<span class="subline">'+esc(h.account)+'</span>',num(h.quantity),twd(h.cost),twd(h.value),signed(h.profit),
- ...(actions?['<div class="actions">'+button('加碼','topup',h.key,'small quiet')+button('賣出','sell',h.key,'small secondary')+'</div>']:[])
- ]),'目前無持有部位');
-}
-function portfolio(){
- const {holdings}=reference();
- const years=[year-1,year-2,year-3];
- return portfolioCards(holdings)+panel('12/31 年度資產總值','<div class="grid three">'+years.map(y=>{
-  const s=state.snapshots[y];
-  return card(y+'/12/31',s?twd(s.cash+s.invest+s.other):'尚未登記',s?'現金 '+twd(s.cash)+' · 投資 '+twd(s.invest):'以當年年末餘額為準','','',button(s?'編輯年度資料':'登記該年度','snapshot',y,'small quiet'));
- }).join('')+'</div>','','最近三個已結束年度')+panel('分帳本持有明細',holdingsTable(holdings));
-}
-function holdings(){
- const list=reference().holdings.filter(h=>holdingGroup==='全部'||h.group===holdingGroup);
- const value=total(list,'value'), cost=total(list,'cost'), profit=value-cost;
- return metrics([card('投資參考市值',twd(value),'按參考價與匯率換算','primary'),card('累積持有成本',twd(cost),'含買進費用'),card('未實現損益',twd(profit),'市值減持有成本',profit<0?'negative':''),card('投資報酬率',cost?num(profit/cost*100)+'%':'—','以未實現損益計算')])+
- panel('投資持有明細','<div class="toolbar">'+select('holdingGroup','投資歸屬',['全部',...groups],holdingGroup)+'</div>'+holdingsTable(list,true));
-}
-function trades(){
- const {realized}=reference();
- const list=state.trades.filter(t=>['side','group','account'].every(k=>tradeFilters[k]==='全部'||tradeFilters[k]===t[k])&&t.code.includes(tradeFilters.code)).sort((a,b)=>b.date.localeCompare(a.date));
- const pnl=list.reduce((sum,t)=>sum+(realized.get(t.id)??0),0);
- const filters='<div class="toolbar">'+select('side','交易類型',['全部','買進','賣出'],tradeFilters.side)+select('group','投資歸屬',['全部',...groups],tradeFilters.group)+select('account','證券帳戶',['全部',...new Set(state.trades.map(t=>t.account))],tradeFilters.account)+'<label>代碼 <input data-filter="code" placeholder="例如 0050" value="'+esc(tradeFilters.code)+'"></label></div>';
- const history=state.corrections.length?panel('交易更正歷程',table(['更正時間','原交易','原股數／單價','更正後股數／單價'],[...state.corrections].reverse().map(c=>[esc(c.at),esc(c.before.date+' · '+c.before.side+' '+c.before.code),esc(num(c.before.quantity)+' ／ '+num(c.before.price)),esc(c.after.side+' · '+c.after.code+' · '+num(c.after.quantity)+' ／ '+num(c.after.price))]))):'';
- return metrics([card('已實現損益',twd(pnl),'目前篩選結果','primary'),card('買進筆數',list.filter(t=>t.side==='買進').length+' 筆'),card('賣出筆數',list.filter(t=>t.side==='賣出').length+' 筆'),card('交易筆數',list.length+' 筆')])+
- panel('買賣交易明細',filters+table(['交易日期','類型','投資標的','帳本／帳戶','數量','原幣單價','費用及稅（TWD）','已實現損益','操作'],list.map(t=>[
- esc(t.date),chip(t.side,t.side==='賣出'?'warm':''),esc(t.code+' '+t.name),esc(t.group)+'<span class="subline">'+esc(t.account)+'</span>',num(t.quantity),esc(t.currency)+' '+num(t.price),twd(t.fee+t.tax),realized.has(t.id)?signed(realized.get(t.id)):'—',button('更正','edit-trade',t.id,'small quiet')
- ])))+history;
-}
-function quotes(){
- const list=[...new Map(reference().holdings.map(h=>[quoteKey(h),h])).values()];
- const quoteInput=(i,key,value,label,type='number')=>'<input required aria-label="'+esc(label)+'" name="'+key+i+'" type="'+type+'" '+(type==='number'?' min="0.000001" max="1000000000" step="any"':'')+' value="'+esc(value)+'" '+(key==='fx'&&list[i].currency==='TWD'?'readonly':'')+'>';
- return panel('參考價與匯率','<form id="quoteForm">'+table(['標的','幣別','現用參考價','新參考價','匯率（TWD）','報價日期'],list.map((h,i)=>[esc(h.code+' '+h.name),esc(h.currency),num(h.q?.price??h.lastPrice),quoteInput(i,'price',h.q?.price??h.lastPrice,h.code+' 新參考價'),quoteInput(i,'fx',h.q?.fx??h.lastFx,h.code+' 匯率'),quoteInput(i,'date',h.q?.date??today,h.code+' 報價日期','date')]))+(list.length?'<div class="form-foot"><button class="btn">儲存參考價</button></div>':'')+'</form>','','請手動輸入示範數值。匯率為 1 單位原幣折合新臺幣。');
-}
-function research(){
- const choices=[...new Set(reference().holdings.map(h=>h.code))];
- if(!choices.includes(researchCode))researchCode=choices[0]??'';
- return panel('標的與指數走勢',choices.length?'<div class="toolbar">'+select('researchCode','投資標的',choices,researchCode||choices[0])+'</div><canvas class="canvas" id="researchChart" role="img" aria-label="依選取標的顯示示範走勢"></canvas><div class="legend"><span><i></i>持有標的</span><span><i></i>參考指數</span></div>':'<p class="muted">新增持有部位後即可切換示範走勢。</p>','','圖表以模擬資料呈現，期初基準值為 100。');
-}
-function plans(){
- const list=state.plans, confirmed=list.filter(p=>p.confirmed[month]);
- return metrics([card('本月扣款計畫',list.length+' 筆'),card('待核對',list.length-confirmed.length+' 筆'),card('已核對',confirmed.length+' 筆'),card('本月已核對金額',twd(total(confirmed,'amount')),'依計畫金額彙總','primary')])+
- panel('定期扣款計畫',table(['計畫／代碼','帳本／扣款帳戶','每月扣款日','預計金額','本月狀態','操作'],list.map(p=>[
- esc(p.name)+'<span class="subline">'+esc(p.code)+'</span>',esc(p.group+' ／ '+p.account),'每月 '+p.day+' 日',twd(p.amount),p.confirmed[month]?chip('已核對'):chip('待核對','warm'),button(p.confirmed[month]?'撤銷核對':'確認已扣','confirm-plan',p.id,'small quiet')
- ])),'','核對會更新本月扣款狀態。成交資料可另外登記在投資交易明細。');
-}
-function compare(){
- const {principal,years,investment,deposit}=comparison;
- const a=principal*(1+investment/100)**years,b=principal*(1+deposit/100)**years;
- return panel('比較條件','<form id="compareForm"><div class="fields">'+field('principal','投入本金（TWD）',principal,{min:1,max:1000000000})+field('years','計算年數',years,{min:1,max:50,step:1})+field('investment','假設投資年報酬率（%）',investment,{min:-100,max:100})+field('deposit','假設定存年利率（%）',deposit,{min:0,max:100})+'</div><div class="form-foot"><button class="btn">計算結果</button></div></form>','','以一筆本金、每年複利計算。結果採用輸入的假設利率，金額未扣稅費。')+
- metrics([card('投資期末金額',twd(a)),card('定存期末金額',twd(b)),card('期末金額差異',twd(a-b),'投資減定存',a<b?'negative':'primary'),card('原始本金',twd(principal))]);
-}
-function dividends(){
- const balances=new Map(), posted=state.dividends.filter(d=>d.posted);
- for(const d of posted){
-  const key=JSON.stringify([d.group,d.account,d.currency]), line=balances.get(key)??{group:d.group,account:d.account,currency:d.currency,amount:0};
-  line.amount+=d.amount;balances.set(key,line);
- }
- return panel('股利／配息實收明細',table(['實收日期','標的','帳本／收款帳戶','原幣淨額','報表換算（TWD）','狀態','操作'],[...state.dividends].sort((a,b)=>b.date.localeCompare(a.date)).map(d=>[
- esc(d.date),esc(d.code),esc(d.group+' ／ '+d.account),esc(d.currency)+' '+num(d.amount),twd(d.amount*d.fx),d.posted?chip('已入帳'):chip('待入帳','warm'),d.posted?'—':button('確認入帳','post-dividend',d.id,'small quiet')
- ])))+panel('股利現金入帳彙總',table(['帳本','收款帳戶','幣別','累計入帳（原幣）'],[...balances.values()].map(d=>[esc(d.group),esc(d.account),esc(d.currency),num(d.amount)])),'','依帳本、收款帳戶及原幣分開累計。');
-}
-function settings(){
- return panel('示範帳本資料','<div class="settings-row"><div><strong>匯出帳本</strong><span class="muted">下載目前的示範記錄與設定（JSON）。</span></div>'+button('匯出 JSON','export','','secondary')+'</div><div class="settings-row"><div><strong>還原初始資料</strong><span class="muted">清除操作原型的試填內容，重新載入模擬資料。</span></div>'+button('還原示範資料','reset','','danger')+'</div>');
-}
-const renderers={overview,records,budgets,portfolio,holdings,trades,quotes,research,plans,compare,dividends,settings};
-const pageActions={overview:['＋ 新增收支','record'],records:['＋ 新增收支','record'],holdings:['＋ 買入資產','buy'],trades:['＋ 新增買進','buy'],plans:['＋ 新增扣款計畫','plan'],dividends:['＋ 登記實收股利','dividend']};
-function render(){
- const info=pages[active];
- $('#nav').innerHTML=['家庭記帳','理財投資','設定'].map(g=>'<div class="group">'+g+'</div>'+Object.entries(pages).filter(([,p])=>p[0]===g).map(([key,p])=>'<button type="button" class="nav" data-action="page" data-id="'+key+'" '+(key===active?'aria-current="page"':'')+'><span aria-hidden="true">'+p[3]+'</span>'+p[2]+'</button>').join('')).join('');
- $('#crumb').textContent=info[0]+' ／ '+info[2];
- $('#page').innerHTML='<header class="heading"><div><h1 tabindex="-1">'+info[1]+'</h1><p>'+info[4]+'</p></div>'+(pageActions[active]?'<div class="actions">'+button(...pageActions[active])+'</div>':'')+'</header><div class="note"><b>操作原型</b>'+(saved?'請使用虛構資料試玩。操作內容只儲存在目前瀏覽器。':'瀏覽器儲存目前無法使用。')+'</div>'+renderers[active]();
- drawCharts();
-}
-function field(name,label,value='',cfg={}){
- const {choices,type,optional=false,min,max,step='any',placeholder='',wide=false}=cfg;
- const attrs=' name="'+name+'" '+(optional?'':'required')+' aria-label="'+esc(label)+'"';
- const inputType=type??(min!==undefined?'number':'text');
- const control=choices?'<select'+attrs+'>'+options(choices,value)+'</select>':
- '<input'+attrs+' type="'+inputType+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'" '+(min===undefined?'':'min="'+min+'"')+' '+(max===undefined?'':'max="'+max+'"')+' '+(inputType==='number'?'step="'+step+'"':'')+' maxlength="120">';
- return '<label class="field'+(wide?' wide':'')+'">'+esc(label)+control+'</label>';
-}
-function modal(title,fields,onSave,label='儲存',message=''){
- const dialog=$('#dialog'), editor=$('#editor');
- editor.innerHTML='<div class="section-head"><h2 id="dialog-title">'+esc(title)+'</h2><button class="dismiss" type="button" data-action="cancel" aria-label="關閉">×</button></div>'+(message?'<p class="muted">'+esc(message)+'</p>':'')+'<div class="fields">'+fields+'</div><p class="error" role="alert"></p><div class="form-foot">'+button('取消','cancel','','secondary')+'<button class="btn">'+esc(label)+'</button></div>';
- editor.onsubmit=e=>{
-  e.preventDefault();
-  try{
-   onSave(Object.fromEntries(new FormData(editor)));
-   dialog.close();
-  }catch(err){editor.querySelector('.error').textContent=err.message}
- };
- dialog.showModal();
-}
-const numeric=(d,keys)=>Object.fromEntries(keys.map(k=>[k,Number(d[k])]));
-function asText(value,label){
- const result=value.trim();
- if(!result)throw Error('請填寫'+label+'。');
- return result;
-}
-function recordModal(existing){
- const r=existing??{date:today,kind:'支出',category:'餐飲',amount:'',note:''};
- modal(existing?'編輯收支記錄':'新增收支記錄',field('date','日期',r.date,{type:'date'})+field('kind','收支類型',r.kind,{choices:['支出','收入']})+field('category','類別',r.category,{choices:r.kind==='收入'?['薪資','其他收入']:categories})+field('amount','金額（TWD）',r.amount,{min:.01,max:1000000000})+field('note','說明',r.note,{optional:true,wide:true}),d=>{
-  const row={...d,id:existing?.id??id(),amount:Number(d.amount)};
-  if(existing)state.records=state.records.map(item=>item.id===existing.id?row:item);
-  else state.records.push(row);
-  viewMonth=row.date.slice(0,7);save('已儲存收支記錄');
- });
- $('#editor [name=kind]').addEventListener('change',e=>{
-  const choices=e.target.value==='收入'?['薪資','其他收入']:categories;
-  $('#editor [name=category]').innerHTML=options(choices,choices[0]);
- });
-}
-function tradeModal(side,holding,existing){
- const t=existing??{date:today,side,group:holding?.group??'家庭',account:holding?.account??'',code:holding?.code??'',name:holding?.name??'',type:holding?.type??assetTypes[0],currency:holding?.currency??'TWD',quantity:'',price:holding?.q?.price??holding?.lastPrice??'',fx:holding?.q?.fx??holding?.lastFx??1,fee:0,tax:0};
- modal(existing?'更正投資交易':side+'資產',field('date','交易日期',t.date,{type:'date'})+(existing?field('side','交易類型',t.side,{choices:['買進','賣出']}):'')+
- field('group','投資歸屬',t.group,{choices:groups})+field('account','證券帳戶',t.account,{placeholder:'例如 示範券商 A'})+field('code','標的代碼',t.code,{placeholder:'例如 0050'})+field('name','標的名稱',t.name)+field('type','資產類別',t.type,{choices:assetTypes})+field('currency','交易幣別',t.currency,{choices:currencies})+field('quantity','成交數量',t.quantity,{min:.000001,max:1000000000})+field('price','原幣成交單價',t.price,{min:.000001,max:1000000000})+field('fx','匯率（TWD）',t.fx,{min:.000001,max:1000000000})+field('fee','手續費（TWD）',t.fee,{min:0,max:1000000000})+field('tax','交易稅（TWD）',t.tax,{min:0,max:1000000000}),d=>{
-  const row={...d,...numeric(d,['quantity','price','fx','fee','tax']),side:d.side??side,id:existing?.id??id(),account:asText(d.account,'證券帳戶'),code:asText(d.code,'標的代碼').toUpperCase(),name:asText(d.name,'標的名稱')};
-  if(row.currency==='TWD')row.fx=1;
-  const next=existing?state.trades.map(old=>old.id===existing.id?row:old):[...state.trades,row];
-  calculate(next);
-  if(existing)state.corrections.push({at:new Date().toLocaleString('zh-TW'),before:existing,after:row});
-  state.trades=next;save(existing?'已儲存交易更正':'已登記'+side+'交易');
- },existing?'儲存更正':'確認'+side,holding&&side==='賣出'?'目前持有 '+num(holding.quantity)+' 單位。':'費用與交易稅以新臺幣輸入。');
- if(holding&&!existing)for(const k of ['group','account','code','name','type','currency']){
-  const control=$('#editor [name='+k+']');
-  if(control.tagName==='SELECT'){
-   control.disabled=true;
-   const hidden=document.createElement('input');hidden.type='hidden';hidden.name=k;hidden.value=control.value;control.after(hidden);
-  }else control.readOnly=true;
- }
-}
-function openPage(key){
- if(!pages[key])return;
- active=key;setMenu(false);render();window.scrollTo(0,0);$('#page h1').focus({preventScroll:true});
-}
-function setMenu(open){
- document.body.classList.toggle('menu-open',open);$('#menu').setAttribute('aria-expanded',open);
-}
-$('#menu').onclick=()=>setMenu(!document.body.classList.contains('menu-open'));
-$('#veil').onclick=()=>setMenu(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('menu-open')){setMenu(false);$('#menu').focus()}});
-document.addEventListener('click',e=>{
- const b=e.target.closest('[data-action]');
- if(!b)return;
- const {action,id:ref}=b.dataset;
- switch(action){
-  case 'page':openPage(ref);break;
-  case 'cancel':$('#dialog').close();break;
-  case 'record':recordModal(state.records.find(r=>r.id===ref));break;
-  case 'delete-record':modal('刪除收支記錄','',()=>{state.records=state.records.filter(r=>r.id!==ref);save('已刪除收支記錄')},'確認刪除','這筆記錄將從收支明細與預算統計中移除。');break;
-  case 'budget':modal('設定'+ref+'預算',field('amount','每月預算（TWD）',state.budgets[viewMonth]?.[ref]??'',{min:0,max:1000000000}),d=>{
-   const budgets=state.budgets[viewMonth]??={};
-   if(Number(d.amount)===0)delete budgets[ref];else budgets[ref]=Number(d.amount);
-   save('已更新 '+viewMonth+' 預算');
-  },'儲存預算',viewMonth+' · 輸入 0 可清除該類別預算。');break;
-  case 'buy':tradeModal('買進');break;
-  case 'topup':case 'sell':{
-   const h=reference().holdings.find(item=>item.key===ref);
-   if(h)tradeModal(action==='sell'?'賣出':'買進',h);break;
-  }
-  case 'edit-trade':{
-   const t=state.trades.find(item=>item.id===ref);
-   if(t)tradeModal(t.side,null,t);break;
-  }
-  case 'snapshot':{
-   const s=state.snapshots[ref]??{cash:'',invest:'',other:0,note:''};
-   modal('年度資產總值｜'+ref+'/12/31',field('cash','現金及存款（TWD）',s.cash,{min:0,max:1000000000000})+field('invest','投資參考市值（TWD）',s.invest,{min:0,max:1000000000000})+field('other','其他資產（TWD）',s.other,{min:0,max:1000000000000})+field('note','核對依據／備註',s.note,{optional:true,wide:true})+'<label class="check wide"><input required type="checkbox">確認是該年度 12 月 31 日的資產數字</label>',d=>{
-    state.snapshots[ref]={...numeric(d,['cash','invest','other']),note:d.note.trim()};
-    save('已儲存 '+ref+' 年度資產');
-   },'儲存年度資產');break;
-  }
-  case 'plan':modal('新增定期扣款計畫',field('name','計畫名稱')+field('code','標的代碼')+field('group','投資歸屬','家庭',{choices:groups})+field('account','扣款帳戶')+field('day','每月扣款日（1–28）',10,{min:1,max:28,step:1})+field('amount','每次扣款金額（TWD）',3000,{min:.01,max:1000000000}),d=>{
-   state.plans.push({id:id(),name:asText(d.name,'計畫名稱'),code:asText(d.code,'標的代碼').toUpperCase(),group:d.group,account:asText(d.account,'扣款帳戶'),...numeric(d,['day','amount']),confirmed:{}});
-   save('已儲存扣款計畫');
-  },'儲存計畫');break;
-  case 'confirm-plan':{
-   const plan=state.plans.find(p=>p.id===ref);
-   if(!plan)break;
-   const pending=!plan.confirmed[month];
-   modal(pending?'確認本月已扣款':'撤銷本月核對','',()=>{
-    if(pending)plan.confirmed[month]=today;
-    else delete plan.confirmed[month];
-    save(pending?'已核對本月扣款':'已撤銷本月核對');
-   },pending?'確認已扣款':'撤銷核對',month+' · '+plan.name+' · '+twd(plan.amount));
-   break;
-  }
-  case 'dividend':modal('登記實收股利／配息',field('date','實收日期',today,{type:'date'})+field('code','標的代碼')+field('group','投資歸屬','家庭',{choices:groups})+field('account','收款帳戶')+field('currency','實收幣別','TWD',{choices:currencies})+field('amount','實收淨額（原幣）','',{min:.01,max:1000000000})+field('fx','報表匯率（TWD）',1,{min:.000001,max:1000000000}),d=>{
-   const row={...d,...numeric(d,['amount','fx']),account:asText(d.account,'收款帳戶'),code:asText(d.code,'標的代碼').toUpperCase(),id:id(),posted:false};
-   if(row.currency==='TWD')row.fx=1;
-   if(state.dividends.some(old=>['date','code','group','account','currency','amount'].every(key=>row[key]===old[key])))throw Error('這筆實收明細已登記。請在股利明細核對入帳狀態。');
-   state.dividends.push(row);save('已登記實收，待確認入帳');
-  },'儲存股利明細','請填扣除預扣稅及費用後的實收金額。');break;
-  case 'post-dividend':{
-   const row=state.dividends.find(d=>d.id===ref);
-   if(!row||row.posted)break;
-   modal('確認股利入帳','',()=>{
-    if(row.posted)throw Error('這筆股利已入帳。');
-    row.posted=true;save('股利已依 '+row.currency+' 入帳');
-   },'確認入帳',row.account+' · '+row.currency+' '+num(row.amount));break;
-  }
-  case 'export':{
-   const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
-   const a=document.createElement('a');a.href=url;a.download='家計小屋_示範帳本_'+today+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('已產生帳本匯出檔');break;
-  }
-  case 'reset':modal('還原示範資料','',()=>{state=seed();viewMonth=month;holdingGroup='全部';tradeFilters={side:'全部',group:'全部',account:'全部',code:''};researchCode='';comparison={principal:100000,years:3,investment:5,deposit:1.6};save('已還原初始示範資料')},'確認還原','這會清除本操作原型在目前瀏覽器中的試填資料。');break;
- }
-});
-document.addEventListener('change',e=>{
- const key=e.target.dataset.filter, value=e.target.value;
- if(!key)return;
- if(key==='month'){if(!value)return;viewMonth=value}
- else if(key==='holdingGroup')holdingGroup=value;
- else if(key==='researchCode')researchCode=value;
- else tradeFilters[key]=key==='code'?value.trim().toUpperCase():value;
- render();
- const updated=$('[data-filter="'+key+'"]');
- if(updated)updated.focus({preventScroll:true});
-});
-document.addEventListener('submit',e=>{
- if(e.target.id==='quoteForm'){
-  e.preventDefault();
-  const data=Object.fromEntries(new FormData(e.target));
-  const list=[...new Map(reference().holdings.map(h=>[quoteKey(h),h])).values()];
-  list.forEach((h,i)=>{state.quotes[quoteKey(h)]={price:Number(data['price'+i]),fx:Number(data['fx'+i]),date:data['date'+i]}});
-  save('已更新 '+list.length+' 個標的的參考價');
- }
- if(e.target.id==='compareForm'){
-  e.preventDefault();comparison=numeric(Object.fromEntries(new FormData(e.target)),['principal','years','investment','deposit']);render();notify('已更新比較結果');
- }
-});
-function getCanvas(id){
- const canvas=$('#'+id);if(!canvas)return null;
- const w=canvas.clientWidth,h=canvas.clientHeight,dpr=window.devicePixelRatio||1;
- if(w<50)return null;
- canvas.width=w*dpr;canvas.height=h*dpr;
- const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);ctx.font='12px system-ui';ctx.fillStyle='#52665c';return {ctx,w,h};
-}
-function chartGrid(ctx,w,h,labels){
- ctx.strokeStyle='#dce7df';ctx.fillStyle='#52665c';ctx.textAlign='right';
- for(let i=0;i<labels.length;i++){
-  const y=12+(h-38)*i/(labels.length-1);
-  ctx.beginPath();ctx.moveTo(49,y);ctx.lineTo(w-8,y);ctx.stroke();ctx.fillText(labels[i],43,y+4);
- }
-}
-function drawCharts(){
- const cash=getCanvas('cashChart');
- if(cash){
-  const {ctx,w,h}=cash;
-  const months=Array.from({length:6},(_,i)=>dateFormat(new Date(year,date.getMonth()+i-5,1)).slice(0,7));
-  const series=months.map(m=>[sumRecords(m,'收入'),sumRecords(m,'支出')]);
-  const max=Math.max(1000,Math.ceil(Math.max(...series.flat())/1000)*1000), unit=(w-57)/6, width=Math.min(17,unit*.29);
-  const axis=v=>v>=1000?num(v/1000)+'k':num(v);
-  chartGrid(ctx,w,h,[axis(max),axis(max/2),'0']);ctx.textAlign='center';
-  series.forEach(([income,expense],i)=>{
-   const x=49+(i+.5)*unit,y=h-26;
-   ctx.fillStyle='#35785b';ctx.fillRect(x-width-1,y-(h-38)*income/max,width,(h-38)*income/max);
-   ctx.fillStyle='#b98556';ctx.fillRect(x+1,y-(h-38)*expense/max,width,(h-38)*expense/max);
-   ctx.fillStyle='#52665c';ctx.fillText(months[i].slice(5)+'月',x,h-7);
-  });
- }
- const research=getCanvas('researchChart');
- if(research){
-  const {ctx,w,h}=research;
-  const selected=researchCode||$('#researchChart').parentElement.querySelector('select').value;
-  const k=[...selected].reduce((n,c)=>n+c.charCodeAt(0),0)%8;
-  const plot=(color,fn,line)=>{
-   ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=line;
-   for(let i=0;i<24;i++){const x=49+(w-57)*i/23,y=12+(h-38)*(120-fn(i))/40;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)}
-   ctx.stroke();
-  };
-  chartGrid(ctx,w,h,['120','110','100','90','80']);
-  plot('#b98556',i=>100+i*.28+Math.sin(i*.6)*2,2);
-  plot('#35785b',i=>100+i*(.19+k*.055)+Math.sin(i*.8+k)*Math.min(i,4)*1.3+Math.sin(i*.31)*2,3);
-  ctx.fillStyle='#52665c';ctx.textAlign='left';ctx.fillText('起始',49,h-6);ctx.textAlign='right';ctx.fillText('期末',w-8,h-6);
- }
-}
-window.addEventListener('resize',drawCharts);
-render();
-</script>
+<aside><div class="brand"><div class="logo" aria-hidden="true">⌂</div><div><strong>家計小屋</strong><small>FAMILY FINANCE</small></div></div>
+<nav aria-label="切換展示畫面"><div class="group">家庭記帳</div><div class="links"><a class="nav" href="#overview"><span aria-hidden="true">⌂</span>總覽</a><a class="nav" href="#records"><span aria-hidden="true">↕</span>收支記錄</a><a class="nav" href="#budgets"><span aria-hidden="true">▤</span>預算管理</a></div><div class="group">理財投資</div><div class="links"><a class="nav" href="#portfolio"><span aria-hidden="true">◇</span>家庭／個人投資總覽</a><a class="nav" href="#holdings"><span aria-hidden="true">▥</span>投資管理</a><a class="nav" href="#trades"><span aria-hidden="true">⇄</span>交易明細／已實現損益</a><a class="nav" href="#quotes"><span aria-hidden="true">↻</span>股價更新</a><a class="nav" href="#research"><span aria-hidden="true">∿</span>投資研究</a><a class="nav" href="#plans"><span aria-hidden="true">◷</span>定期扣款核對</a><a class="nav" href="#compare"><span aria-hidden="true">≋</span>損益／定存比較</a><a class="nav" href="#dividends"><span aria-hidden="true">▧</span>股利／基金配息</a></div></nav>
+<div class="sidefoot"><span>操作畫面展示 · 模擬資料</span></div></aside>
+<main>
+<div class="topline"><a href="./family-finance-system.html">返回作品介紹</a><span class="demo">唯讀展示</span></div>
+<p class="note"><b>操作畫面展示</b>各頁使用虛構資料，可透過選單查看功能畫面。</p>
+<section class="view" id="overview" aria-labelledby="overview-title"><header class="heading"><div><h1 id="overview-title">家庭財務總覽</h1><p>本月收支、預算使用和家庭投資的示意總覽。</p></div></header><div class="grid"><article class="card primary"><div class="label">投資參考市值<span aria-hidden="true">◇</span></div><div class="amount">NT$ 100,557.6</div><small>家庭、個人與待分類</small></article><article class="card "><div class="label">本月收入<span aria-hidden="true">↗</span></div><div class="amount">NT$ 52,000</div><small>記帳收入</small></article><article class="card "><div class="label">本月生活支出<span aria-hidden="true">↘</span></div><div class="amount">NT$ 16,530</div><small>不含投資買進</small></article><article class="card "><div class="label">本月收支結餘<span aria-hidden="true">≈</span></div><div class="amount">NT$ 35,470</div><small>收入減生活支出</small></article></div><section class="panel"><div class="section-head"><div><h2>家庭／個人投資快覽</h2></div></div><div class="grid"><article class="card "><div class="label">家庭投資<span aria-hidden="true">⌂</span></div><div class="amount">NT$ 47,700</div><small>1 筆持有</small></article><article class="card "><div class="label">個人投資<span aria-hidden="true">◇</span></div><div class="amount">NT$ 52,857.6</div><small>2 筆持有</small></article><article class="card "><div class="label">待分類<span aria-hidden="true">○</span></div><div class="amount">NT$ 0</div><small>0 筆持有</small></article><article class="card primary"><div class="label">合計參考市值<span aria-hidden="true">≋</span></div><div class="amount">NT$ 100,557.6</div><small>依示範參考價換算</small></article></div></section><div class="split"><section class="panel"><div class="section-head"><div><h2>投資配置</h2></div></div><div class="allocation-row"><span>家庭投資</span><strong>NT$ 47,700</strong></div><div class="meter"><i style="width:47.43549965392969%"></i></div><div class="allocation-row"><span>個人</span><strong>NT$ 52,857.6</strong></div><div class="meter"><i style="width:52.56450034607032%"></i></div><div class="allocation-row"><span>待分類</span><strong>NT$ 0</strong></div><div class="meter"><i style="width:0%"></i></div><p class="muted">本月支出 NT$ 16,530 ／ 預算 NT$ 27,500</p></section><section class="panel"><div class="section-head"><div><h2>最近六個月收支趨勢</h2></div></div><ol class="month-bars illustration" aria-label="最近六個月收入與支出"><li aria-label="07月 收入 0 元、支出 0 元"><div class="bars" aria-hidden="true"><i style="--bar-height:0.00%"></i><i style="--bar-height:0.00%"></i></div><span aria-hidden="true">07月</span></li><li aria-label="08月 收入 0 元、支出 0 元"><div class="bars" aria-hidden="true"><i style="--bar-height:0.00%"></i><i style="--bar-height:0.00%"></i></div><span aria-hidden="true">08月</span></li><li aria-label="09月 收入 0 元、支出 0 元"><div class="bars" aria-hidden="true"><i style="--bar-height:0.00%"></i><i style="--bar-height:0.00%"></i></div><span aria-hidden="true">09月</span></li><li aria-label="10月 收入 0 元、支出 0 元"><div class="bars" aria-hidden="true"><i style="--bar-height:0.00%"></i><i style="--bar-height:0.00%"></i></div><span aria-hidden="true">10月</span></li><li aria-label="11月 收入 0 元、支出 0 元"><div class="bars" aria-hidden="true"><i style="--bar-height:0.00%"></i><i style="--bar-height:0.00%"></i></div><span aria-hidden="true">11月</span></li><li aria-label="12月 收入 52,000 元、支出 16,530 元"><div class="bars" aria-hidden="true"><i style="--bar-height:100.00%"></i><i style="--bar-height:31.79%"></i></div><span aria-hidden="true">12月</span></li></ol><div class="legend"><span><i></i>收入</span><span><i></i>支出</span></div></section></div><section class="panel"><div class="section-head"><div><h2>最近收支</h2></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="日期、收支、類別、說明、金額（TWD）"><table><thead><tr><th scope="col">日期</th><th scope="col">收支</th><th scope="col">類別</th><th scope="col">說明</th><th scope="col">金額（TWD）</th></tr></thead><tbody><tr><td>2026-12-05</td><td><span class="chip warm">支出</span></td><td>餐飲</td><td>餐費與採買</td><td><span class="negative">NT$ -3,280</span></td></tr><tr><td>2026-12-05</td><td><span class="chip warm">支出</span></td><td>交通</td><td>交通費</td><td><span class="negative">NT$ -1,250</span></td></tr><tr><td>2026-12-03</td><td><span class="chip warm">支出</span></td><td>居家</td><td>房租</td><td><span class="negative">NT$ -12,000</span></td></tr><tr><td>2026-12-01</td><td><span class="chip ">收入</span></td><td>薪資</td><td>示範薪資</td><td><span class="positive">+NT$ 52,000</span></td></tr></tbody></table></div></section></section><section class="view" id="records" aria-labelledby="records-title"><header class="heading"><div><h1 id="records-title">收支記錄</h1><p>依月份呈現收入與生活支出明細。</p></div></header><div class="grid"><article class="card "><div class="label">收入<span aria-hidden="true"></span></div><div class="amount">NT$ 52,000</div></article><article class="card "><div class="label">支出<span aria-hidden="true"></span></div><div class="amount">NT$ 16,530</div></article><article class="card primary"><div class="label">結餘<span aria-hidden="true"></span></div><div class="amount">NT$ 35,470</div></article><article class="card "><div class="label">記錄筆數<span aria-hidden="true"></span></div><div class="amount">4 筆</div></article></div><section class="panel"><div class="section-head"><div><h2>收支明細</h2></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="日期、收支、類別、說明、金額（TWD）"><table><thead><tr><th scope="col">日期</th><th scope="col">收支</th><th scope="col">類別</th><th scope="col">說明</th><th scope="col">金額（TWD）</th></tr></thead><tbody><tr><td>2026-12-05</td><td><span class="chip warm">支出</span></td><td>餐飲</td><td>餐費與採買</td><td><span class="negative">NT$ -3,280</span></td></tr><tr><td>2026-12-05</td><td><span class="chip warm">支出</span></td><td>交通</td><td>交通費</td><td><span class="negative">NT$ -1,250</span></td></tr><tr><td>2026-12-03</td><td><span class="chip warm">支出</span></td><td>居家</td><td>房租</td><td><span class="negative">NT$ -12,000</span></td></tr><tr><td>2026-12-01</td><td><span class="chip ">收入</span></td><td>薪資</td><td>示範薪資</td><td><span class="positive">+NT$ 52,000</span></td></tr></tbody></table></div></section></section><section class="view" id="budgets" aria-labelledby="budgets-title"><header class="heading"><div><h1 id="budgets-title">預算管理</h1><p>按支出類別呈現每月預算、已用與剩餘金額。</p></div></header><section class="panel"><div class="section-head"><div><h2>每月支出預算</h2></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="類別、預算、已用、剩餘、使用率"><table><thead><tr><th scope="col">類別</th><th scope="col">預算</th><th scope="col">已用</th><th scope="col">剩餘</th><th scope="col">使用率</th></tr></thead><tbody><tr><td>餐飲</td><td>NT$ 8,000</td><td>NT$ 3,280</td><td><span class="positive">+NT$ 4,720</span></td><td><div class="meter"><i class="" style="width:41%"></i></div>41%</td></tr><tr><td>交通</td><td>NT$ 3,500</td><td>NT$ 1,250</td><td><span class="positive">+NT$ 2,250</span></td><td><div class="meter"><i class="" style="width:35.714285714285715%"></i></div>35.71%</td></tr><tr><td>居家</td><td>NT$ 16,000</td><td>NT$ 12,000</td><td><span class="positive">+NT$ 4,000</span></td><td><div class="meter"><i class="" style="width:75%"></i></div>75%</td></tr><tr><td>教育</td><td>尚未設定</td><td>NT$ 0</td><td>—</td><td>—</td></tr><tr><td>其他</td><td>尚未設定</td><td>NT$ 0</td><td>—</td><td>—</td></tr></tbody></table></div></section></section><section class="view" id="portfolio" aria-labelledby="portfolio-title"><header class="heading"><div><h1 id="portfolio-title">家庭／個人投資總覽</h1><p>家庭、個人及待分類投資部位，與近三個年末的資產示意。</p></div></header><div class="grid"><article class="card "><div class="label">家庭投資<span aria-hidden="true">⌂</span></div><div class="amount">NT$ 47,700</div><small>1 筆持有</small></article><article class="card "><div class="label">個人投資<span aria-hidden="true">◇</span></div><div class="amount">NT$ 52,857.6</div><small>2 筆持有</small></article><article class="card "><div class="label">待分類<span aria-hidden="true">○</span></div><div class="amount">NT$ 0</div><small>0 筆持有</small></article><article class="card primary"><div class="label">合計參考市值<span aria-hidden="true">≋</span></div><div class="amount">NT$ 100,557.6</div><small>依示範參考價換算</small></article></div><section class="panel"><div class="section-head"><div><h2>12/31 年度資產總值</h2><p class="muted">最近三個已結束年度</p></div></div><div class="grid three"><article class="card "><div class="label">2025/12/31<span aria-hidden="true"></span></div><div class="amount">NT$ 212,000</div><small>現金 NT$ 118,000 · 投資 NT$ 94,000</small></article><article class="card "><div class="label">2024/12/31<span aria-hidden="true"></span></div><div class="amount">尚未登記</div><small>以當年年末餘額為準</small></article><article class="card "><div class="label">2023/12/31<span aria-hidden="true"></span></div><div class="amount">尚未登記</div><small>以當年年末餘額為準</small></article></div></section><section class="panel"><div class="section-head"><div><h2>分帳本持有明細</h2></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="投資標的、帳本／證券帳戶、持有數量、成本（TWD）、參考市值（TWD）、未實現損益"><table><thead><tr><th scope="col">投資標的</th><th scope="col">帳本／證券帳戶</th><th scope="col">持有數量</th><th scope="col">成本（TWD）</th><th scope="col">參考市值（TWD）</th><th scope="col">未實現損益</th></tr></thead><tbody><tr><td><strong>元大台灣50</strong><span class="subline">0050 · 台股／ETF</span></td><td>家庭<span class="subline">示範券商 A</span></td><td>450</td><td>NT$ 45,027</td><td>NT$ 47,700</td><td><span class="positive">+NT$ 2,673</span></td></tr><tr><td><strong>台積電</strong><span class="subline">2330 · 台股／ETF</span></td><td>個人<span class="subline">示範券商 B</span></td><td>20</td><td>NT$ 19,020</td><td>NT$ 20,400</td><td><span class="positive">+NT$ 1,380</span></td></tr><tr><td><strong>海外股票示範</strong><span class="subline">DEMO-US · 海外股票／ETF</span></td><td>個人<span class="subline">示範券商 B</span></td><td>8</td><td>NT$ 30,752</td><td>NT$ 32,457.6</td><td><span class="positive">+NT$ 1,705.6</span></td></tr></tbody></table></div></section></section><section class="view" id="holdings" aria-labelledby="holdings-title"><header class="heading"><div><h1 id="holdings-title">投資管理</h1><p>持有成本、參考市值與未實現損益的展示畫面。</p></div></header><div class="grid"><article class="card primary"><div class="label">投資參考市值<span aria-hidden="true"></span></div><div class="amount">NT$ 100,557.6</div><small>按參考價與匯率換算</small></article><article class="card "><div class="label">累積持有成本<span aria-hidden="true"></span></div><div class="amount">NT$ 94,799</div><small>含買進費用</small></article><article class="card "><div class="label">未實現損益<span aria-hidden="true"></span></div><div class="amount">NT$ 5,758.6</div><small>市值減持有成本</small></article><article class="card "><div class="label">投資報酬率<span aria-hidden="true"></span></div><div class="amount">6.07%</div><small>以未實現損益計算</small></article></div><section class="panel"><div class="section-head"><div><h2>投資持有明細</h2></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="投資標的、帳本／證券帳戶、持有數量、成本（TWD）、參考市值（TWD）、未實現損益"><table><thead><tr><th scope="col">投資標的</th><th scope="col">帳本／證券帳戶</th><th scope="col">持有數量</th><th scope="col">成本（TWD）</th><th scope="col">參考市值（TWD）</th><th scope="col">未實現損益</th></tr></thead><tbody><tr><td><strong>元大台灣50</strong><span class="subline">0050 · 台股／ETF</span></td><td>家庭<span class="subline">示範券商 A</span></td><td>450</td><td>NT$ 45,027</td><td>NT$ 47,700</td><td><span class="positive">+NT$ 2,673</span></td></tr><tr><td><strong>台積電</strong><span class="subline">2330 · 台股／ETF</span></td><td>個人<span class="subline">示範券商 B</span></td><td>20</td><td>NT$ 19,020</td><td>NT$ 20,400</td><td><span class="positive">+NT$ 1,380</span></td></tr><tr><td><strong>海外股票示範</strong><span class="subline">DEMO-US · 海外股票／ETF</span></td><td>個人<span class="subline">示範券商 B</span></td><td>8</td><td>NT$ 30,752</td><td>NT$ 32,457.6</td><td><span class="positive">+NT$ 1,705.6</span></td></tr></tbody></table></div></section></section><section class="view" id="trades" aria-labelledby="trades-title"><header class="heading"><div><h1 id="trades-title">投資交易明細／已實現損益</h1><p>買進、賣出及已實現損益的示例。</p></div></header><div class="grid"><article class="card primary"><div class="label">已實現損益<span aria-hidden="true"></span></div><div class="amount">NT$ 232</div><small>目前篩選結果</small></article><article class="card "><div class="label">買進筆數<span aria-hidden="true"></span></div><div class="amount">3 筆</div></article><article class="card "><div class="label">賣出筆數<span aria-hidden="true"></span></div><div class="amount">1 筆</div></article><article class="card "><div class="label">交易筆數<span aria-hidden="true"></span></div><div class="amount">4 筆</div></article></div><section class="panel"><div class="section-head"><div><h2>買賣交易明細</h2></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="交易日期、類型、投資標的、帳本／帳戶、數量、原幣單價、費用及稅（TWD）、已實現損益"><table><thead><tr><th scope="col">交易日期</th><th scope="col">類型</th><th scope="col">投資標的</th><th scope="col">帳本／帳戶</th><th scope="col">數量</th><th scope="col">原幣單價</th><th scope="col">費用及稅（TWD）</th><th scope="col">已實現損益</th></tr></thead><tbody><tr><td>2026-12-05</td><td><span class="chip warm">賣出</span></td><td>0050 元大台灣50</td><td>家庭<span class="subline">示範券商 A</span></td><td>50</td><td>TWD 105</td><td>NT$ 15</td><td><span class="positive">+NT$ 232</span></td></tr><tr><td>2026-12-04</td><td><span class="chip ">買進</span></td><td>DEMO-US 海外股票示範</td><td>個人<span class="subline">示範券商 B</span></td><td>8</td><td>USD 120</td><td>NT$ 32</td><td>—</td></tr><tr><td>2026-12-03</td><td><span class="chip ">買進</span></td><td>2330 台積電</td><td>個人<span class="subline">示範券商 B</span></td><td>20</td><td>TWD 950</td><td>NT$ 20</td><td>—</td></tr><tr><td>2026-12-02</td><td><span class="chip ">買進</span></td><td>0050 元大台灣50</td><td>家庭<span class="subline">示範券商 A</span></td><td>500</td><td>TWD 100</td><td>NT$ 30</td><td>—</td></tr></tbody></table></div></section></section><section class="view" id="quotes" aria-labelledby="quotes-title"><header class="heading"><div><h1 id="quotes-title">全球股價更新</h1><p>以虛構參考價、報價日期與匯率呈現持倉估值。</p></div></header><section class="panel"><div class="section-head"><div><h2>參考價與匯率</h2><p class="muted">匯率以 1 單位原幣折合新臺幣呈現。</p></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="標的、幣別、現用參考價、新參考價、匯率（TWD）、報價日期"><table><thead><tr><th scope="col">標的</th><th scope="col">幣別</th><th scope="col">原參考價</th><th scope="col">更新後參考價</th><th scope="col">匯率（TWD）</th><th scope="col">報價日期</th></tr></thead><tbody><tr><td>0050 元大台灣50</td><td>TWD</td><td>106</td><td><span>106</span></td><td><span>1</span></td><td><span>2026-12-05</span></td></tr><tr><td>2330 台積電</td><td>TWD</td><td>1,020</td><td><span>1020</span></td><td><span>1</span></td><td><span>2026-12-05</span></td></tr><tr><td>DEMO-US 海外股票示範</td><td>USD</td><td>126</td><td><span>126</span></td><td><span>32.2</span></td><td><span>2026-12-05</span></td></tr></tbody></table></div></section></section><section class="view" id="research" aria-labelledby="research-title"><header class="heading"><div><h1 id="research-title">投資研究</h1><p>持有標的與參考指數的示意比較。</p></div></header><section class="panel"><div class="section-head"><div><h2>標的與指數走勢</h2><p class="muted">圖表以模擬資料呈現，期初基準值為 100。</p></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="標的與指數示意走勢">
+<table><thead><tr><th scope="col">示意期間</th><th scope="col">持有標的</th><th scope="col">參考指數</th></tr></thead>
+<tbody><tr><td>起始</td><td>100.0</td><td>100.0</td></tr><tr><td>第一期</td><td>102.6</td><td>101.1</td></tr><tr><td>第二期</td><td>101.9</td><td>101.8</td></tr><tr><td>第三期</td><td>106.3</td><td>103.2</td></tr></tbody></table>
+</div></section></section><section class="view" id="plans" aria-labelledby="plans-title"><header class="heading"><div><h1 id="plans-title">定期扣款核對</h1><p>每月預計扣款與核對狀態的示例。</p></div></header><div class="grid"><article class="card "><div class="label">本月扣款計畫<span aria-hidden="true"></span></div><div class="amount">1 筆</div></article><article class="card "><div class="label">待核對<span aria-hidden="true"></span></div><div class="amount">1 筆</div></article><article class="card "><div class="label">已核對<span aria-hidden="true"></span></div><div class="amount">0 筆</div></article><article class="card primary"><div class="label">本月已核對金額<span aria-hidden="true"></span></div><div class="amount">NT$ 0</div><small>依計畫金額彙總</small></article></div><section class="panel"><div class="section-head"><div><h2>定期扣款計畫</h2><p class="muted">核對會更新本月扣款狀態。成交資料可另外登記在投資交易明細。</p></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="計畫／代碼、帳本／扣款帳戶、每月扣款日、預計金額、本月狀態"><table><thead><tr><th scope="col">計畫／代碼</th><th scope="col">帳本／扣款帳戶</th><th scope="col">每月扣款日</th><th scope="col">預計金額</th><th scope="col">本月狀態</th></tr></thead><tbody><tr><td>元大台灣50<span class="subline">0050</span></td><td>家庭 ／ 示範銀行 A</td><td>每月 10 日</td><td>NT$ 3,000</td><td><span class="chip warm">待核對</span></td></tr></tbody></table></div></section></section><section class="view" id="compare" aria-labelledby="compare-title"><header class="heading"><div><h1 id="compare-title">損益／定存比較</h1><p>以固定示範條件呈現投資與定存比較。</p></div></header><section class="panel"><div class="section-head"><div><h2>比較條件</h2><p class="muted">以一筆本金、每年複利計算。結果採用輸入的假設利率，金額未扣稅費。</p></div></div><dl class="read-values"><div><dt>投入本金（TWD）</dt><dd>100000</dd></div><div><dt>計算年數</dt><dd>3</dd></div><div><dt>示範投資年報酬率（%）</dt><dd>5</dd></div><div><dt>示範定存年利率（%）</dt><dd>1.6</dd></div></dl></section><div class="grid"><article class="card "><div class="label">投資期末金額<span aria-hidden="true"></span></div><div class="amount">NT$ 115,762.5</div></article><article class="card "><div class="label">定存期末金額<span aria-hidden="true"></span></div><div class="amount">NT$ 104,877.21</div></article><article class="card primary"><div class="label">期末金額差異<span aria-hidden="true"></span></div><div class="amount">NT$ 10,885.29</div><small>投資減定存</small></article><article class="card "><div class="label">原始本金<span aria-hidden="true"></span></div><div class="amount">NT$ 100,000</div></article></div></section><section class="view" id="dividends" aria-labelledby="dividends-title"><header class="heading"><div><h1 id="dividends-title">股利／基金配息</h1><p>原幣實收金額和入帳狀態的示例。</p></div></header><section class="panel"><div class="section-head"><div><h2>股利／配息實收明細</h2></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="實收日期、標的、帳本／收款帳戶、原幣淨額、報表換算（TWD）、狀態"><table><thead><tr><th scope="col">實收日期</th><th scope="col">標的</th><th scope="col">帳本／收款帳戶</th><th scope="col">原幣淨額</th><th scope="col">報表換算（TWD）</th><th scope="col">狀態</th></tr></thead><tbody><tr><td>2026-12-03</td><td>0050</td><td>家庭 ／ 示範券商 A</td><td>TWD 450</td><td>NT$ 450</td><td><span class="chip ">已入帳</span></td></tr></tbody></table></div></section><section class="panel"><div class="section-head"><div><h2>股利現金入帳彙總</h2><p class="muted">依帳本、收款帳戶及原幣分開累計。</p></div></div><div class="table-wrap" tabindex="0" role="region" aria-label="帳本、收款帳戶、幣別、累計入帳（原幣）"><table><thead><tr><th scope="col">帳本</th><th scope="col">收款帳戶</th><th scope="col">幣別</th><th scope="col">累計入帳（原幣）</th></tr></thead><tbody><tr><td>家庭</td><td>示範券商 A</td><td>TWD</td><td>450</td></tr></tbody></table></div></section></section>
+</main>
 </body>
 </html>
