@@ -1,0 +1,109 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>栗栗的星光馬戲團｜火圈之夜</title>
+<style>*{box-sizing:border-box;touch-action:manipulation;user-select:none}body{margin:0;background:#140e28;color:#ffe4ad;font:bold 16px system-ui;display:grid;place-items:center;height:100dvh}main{width:min(98vw,1100px,142vh)}header,footer{display:flex;gap:8px;align-items:center;margin:8px 0}strong{margin-right:auto}button{font:inherit;background:#42274e;color:#fff0d6;border:0;border-radius:12px;padding:10px 14px;cursor:pointer}canvas{display:block;width:100%;border-radius:14px;touch-action:none}#jump{flex:1;background:#ffbe53;color:#261639;font-size:19px}@media(max-width:560px){header{font-size:13px}button{padding:8px}small{display:none}}@media(max-height:470px){main{width:min(100vw,177vh)}header,footer{position:fixed;right:1%;opacity:.85}header{top:12%}footer{bottom:0}small,strong{display:none}}</style>
+<main><header><strong>栗栗的星光馬戲團</strong><button id=sound>音效 開</button><button id=pause>暫停</button><button id=reset>重玩</button></header><canvas tabindex="0" aria-label="按空白鍵跳躍" width=640 height=360 id=c></canvas><footer><small>空白鍵或點畫面跳躍　·　綠燈亮起時跳！</small><button id=jump>開始表演</button></footer></main>
+<script>
+const [c,sound,pause,reset,jump]=['c','sound','pause','reset','jump'].map(id=>document.getElementById(id))
+const g=c.getContext('2d'),ink='#281537',cream='#fff4cd',gold='#ffca58',sin=Math.sin
+function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function label(s,x,y,n=10,col=cream){g.font='bold '+n+'px "Noto Sans CJK TC", system-ui';g.fillStyle=col;g.textAlign='center';g.fillText(s,x,y)}
+let ac,bus,mute=false
+function note(f,d=.1,delay=0,type='triangle',vol=.27){if(!bus||mute||ac.state==='closed')return;let o=ac.createOscillator(),v=ac.createGain(),a=ac.currentTime+delay;o.type=type;o.frequency.value=f;v.gain.setValueAtTime(vol,a);v.gain.exponentialRampToValueAtTime(.002,a+d);o.connect(v);v.connect(bus);o.start(a);o.stop(a+d)}
+function tune(...ns){ns.forEach((n,i)=>note(n,.34,i*.094))}
+const fox=['...##......##..','...#o#....#o#..','...#wo####ow#..','...#oooooooO#..','..#ooooOooooo#.','..#ooo#ooo#oo#.','w.#www#www#ww#.','ww#wwww#wwwww#.','owO##wwwwww##..','Ooobbbbbbbbb...','.Obb#oowwo#....','bb.O#oowwo#....','....#OoooO#....','....##...##....']
+function sprite(rows,a,b,p){rows.forEach((r,j)=>[...r].forEach((s,i)=>{if(p[s])rect(a+i*2,b+j*2,2,2,p[s])}))}
+function audio(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();bus=ac.createGain();bus.connect(ac.destination)}if(ac.state!=='running')ac.resume()}catch{}}
+sound.onclick=()=>{audio();mute=!mute;if(bus)bus.gain.value=+!mute;sound.textContent='音效 '+(mute?'關':'開');note(784)}
+let state,t,h,v,life,score,pass,combo,i,x,msg,ttl,flash,clock=0
+const speed=()=>3.15+i*.12,high=()=>[0,0,8,0,12,4,10,0,8,12,0,10][i]||0
+function set(s){state=s;jump.textContent=({intro:'開始並跳躍',run:'跳躍 ↑',stop:'繼續表演',win:'再演一次',lost:'重新挑戰'})[s];pause.textContent=s==='stop'?'繼續':'暫停'}
+let queued=0
+function init(){queued=0;t=h=v=score=pass=combo=i=ttl=flash=0;life=3;x=555;set('intro')}
+init();reset.onclick=init
+function launch(){queued=0;v=9.9;tune(440,660)}
+function act(){
+ audio()
+ if(state==='stop'){set('run');if(h>0)return}
+ if(state!=='run'){init();set('run');note(392)}
+ if(h===0)launch()
+ else if(v<0)queued=7
+}
+function toggle(){if(state==='run')set('stop');else if(state==='stop'){audio();set('run')}}
+pause.onclick=toggle
+window.addEventListener('blur',()=>{if(state==='run')set('stop')})
+function focusGame(){c.focus({preventScroll:true})}
+c.onpointerdown=jump.onpointerdown=e=>{e.preventDefault();focusGame();act()}
+jump.onclick=e=>{if(e.detail===0){focusGame();act()}}
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return
+ const p=e.code==='KeyP'||e.key==='p'||e.key==='P'
+ if(!p&&!['Space','ArrowUp'].includes(e.code)&&![' ','Space','Spacebar','ArrowUp'].includes(e.key)&&![32,38].includes(e.keyCode))return
+ e.preventDefault()
+ if(e.repeat)return
+ focusGame()
+ if(p)toggle();else act()
+},true)
+function step(){
+if(state!=='run')return
+t++;ttl--;flash--
+if(t%10===0){let k=t/10%24,f=[523,659,784,988,880,784,587,698,880,1047,0,880,659,784,988,1175,988,784,698,659,587,392,0,494][k];if(f)note(f,.21,0,'square',.04);if(k%3===0)note([131,196,147,196,165,196,147,98][k/3],.4)}
+h=Math.max(0,h+v);v=h?v-.49:0
+if(queued>0){if(!h)launch();else queued--}
+let old=x;x-=speed()
+if(old>124&&x<=124){
+let d=Math.abs(h-94-high())
+ttl=46
+if(d<=33){pass++;combo++;let add=(d<=10?150:100)+10*(combo-1);score+=add;msg=(d<=10?'完美！':'穿越！')+' +'+add;tune(784,988,1318)}
+else{life--;combo=0;flash=12;msg=h<94+high()?'看綠燈起跳！':'跳太高了';tune(330,220,147);if(!life)set('lost')}
+}
+if(x< -50){i++;if(i===12){set('win');tune(523,659,784,1047,1318,1568)}else x=700+[0,12,83,35,95,0,64,16,91,48,0,30][i]}
+}
+function oval(a,b,r,s,col){g.beginPath();g.ellipse(a,b,r,s,0,0,7);g.fillStyle=col;g.fill()}
+function poly(col,...p){g.beginPath();for(let j=0;j<p.length;j+=2)g.lineTo(p[j],p[j+1]);g.closePath();g.fillStyle=col;g.fill()}
+function line(a,b,d,e,w,col){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(a,b);g.lineTo(d,e);g.stroke()}
+function ring(side){
+if(i>=12)return
+let y=157-high()
+for(let j=0;j<45;j++){let u=j*Math.PI/44,a=x+side*25*sin(u),b=y-84*Math.cos(u),z=10+5*sin(4*j+t*.26)
+poly('#ff5431',a-6,b,a+3,b-z,a+7,b);oval(a,b,6,6,'#ff802e');oval(a,b,3,4,'#ffe965')}
+}
+function draw(){
+rect(0,0,640,360,'#341c49')
+for(let j=0;j<2;j++)for(let k=0;k<37;k++){
+let a=k*19-(t*.38%19),b=48+j*18+2*sin(k+t*.1)
+oval(a,b,8,8,['#ffb58d','#ffdeaf','#bc7791'][k%3]);rect(a-7,b-7,14,4,ink);rect(a-4,b,2,2,ink);rect(a+3,b,2,2,ink);rect(a-8,b+6,16,8,[gold,'#4abbde','#ee536e'][k%3])}
+rect(0,80,640,32,'#ae2048')
+for(let j=0;j<17;j++){let a=j*40-t*.65%40;poly(cream,a,81,a+20,105,a+40,81);oval(a+20,89,4,4,gold)}
+rect(0,108,640,6,gold)
+for(let j=0;j<5;j++){let b=114+j*46;rect(0,b,640,46,['#5dc571','#4ab86a','#39aa60','#2c995a','#228550'][j]);rect(0,b,640,2,'#186e53')
+for(let k=0;k<9;k++){let a=k*90-t*(1+j*.72)%90;rect(a,b+25,6,2,'#ffffff34');rect(a+5,b+22,3,3,'#ffffff34')}}
+rect(0,339,640,21,ink);rect(0,339,640,3,gold);rect(0,342,640*Math.min(1,(i+Math.max(0,Math.min(1,(600-x)/476)))/12),6,'#4de3b4')
+for(let j=0;j<12;j++)oval(j*53+27,352,4,4,j<i?gold:'#775576')
+let cue=state==='run'&&(x-124)/speed()>=14&&(x-124)/speed()<=28
+oval(124,294,50,5,cue?'#5bffba':'#491638')
+ring(-1)
+g.save();g.translate(124,293-h)
+let stride=h?1:sin(t*.34),bob=h?0:Math.abs(stride)*3
+line(-26,-23,-44,-30,5,gold);line(-44,-30,-50,-45+bob,5,gold);oval(-50,-45+bob,6,7,'#aa392e')
+for(let j=0;j<4;j++){let dir=j<2?-1:1,a=dir*19+(j%2)*6,b=a+(j%2?1:-1)*stride*12+dir*(h?9:0),z=h?-8:-4-(j%2?1:-1)*stride*3;line(a,-22,b,z,8,j%2?gold:'#c97d27');oval(b+2,z,7,4,cream)}
+g.translate(0,-bob);oval(-3,-23,32,15,ink);oval(-3,-24,31,14,gold);oval(-5,-18,20,6,cream)
+rect(-22,-38,32,14,'#713174');rect(-20,-37,28,10,'#da325a');rect(-10,-33,6,6,gold)
+g.save();g.translate(-8,-34);g.scale(1.7,1.7)
+sprite(fox,-16,-28,{'#':ink,w:cream,o:'#ff8b30',O:'#d85132',b:'#245aff'});g.restore()
+for(let j=0;j<10;j++)oval(27+14*sin(j*.628),-31+14*Math.cos(j*.628),10,10,j%2?'#a23435':'#c74128')
+oval(29,-32,18,18,'#e8682d');oval(24,-45,6,6,gold);oval(37,-33,15,13,gold);oval(44,-27,11,7,cream);oval(49,-31,4,3,ink);rect(37,-39,4,7,ink);rect(38,-39,2,2,'white')
+g.restore();ring(1)
+if(cue){rect(81,169,86,26,'#65ffc2');label('現在跳！',124,188,16,ink)}
+if(ttl>0&&state==='run')label(msg,295,150,18,cream)
+rect(12,10,616,33,ink);label('♥ '.repeat(life),63,33,19,'#ff6775');label('火圈  '+Math.min(12,i+1)+' / 12',198,32,15);label('連續穿越  × '+combo,355,32,15);label('得分   '+String(score).padStart(5,'0'),545,33,17,gold)
+if(flash>0)rect(0,0,640,360,'#ff332233')
+if(state!=='run'){
+rect(162,77,356,154,gold);rect(165,80,350,148,ink)
+for(let j=0;j<17;j++)oval(180+j*20,90,2,2,cream)
+label('★   S T A R L I G H T    •    0 1   ★',340,112,13,gold)
+label(({intro:'栗栗與小獅子',stop:'幕間休息',win:pass===12?'完美演出！':'演出成功！',lost:'再試一次！'})[state],340,154,32,cream)
+label(state==='intro'?'穿越 12 道火圈，挑戰全連擊':state==='stop'?'按 P 繼續':'穿越 '+pass+' / 12 圈　★　得分 '+score,340,181,16,gold)
+label(state==='intro'?'空白鍵起跳，綠燈亮時再按':'點一下'+jump.textContent,340,210,16,'#65ffc2')}
+}
+let last=0
+function loop(n){clock+=Math.min(80,n-last);last=n;while(clock>=1000/60){step();clock-=1000/60}draw();requestAnimationFrame(loop)}requestAnimationFrame(loop)
+</script></html>
