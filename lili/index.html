@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>栗栗的風鈴島 • 1-1</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#101731;color:#fff3cf;font:bold 16px system-ui;display:grid;place-items:center;height:100dvh}main{width:min(96vw,1080px,145vh)}header,footer{display:flex;align-items:center;justify-content:space-between;margin:10px 0}b{color:#ffbd56;font-size:clamp(17px,3vw,26px)}button{background:#27365a;color:white;font:inherit;border:none;border-radius:12px;padding:9px 14px;box-shadow:0 4px #060e21}button:active{transform:translateY(3px)}canvas{display:block;width:100%;image-rendering:pixelated;border-radius:15px}footer button{width:17%;height:54px;font-size:22px}#jump{background:#ffb445;color:#31213a;width:24%}small{color:#b0c8e1}@media(max-width:730px){small{display:none}}@media(max-height:500px){main{width:min(100vw,177vh)}header{position:absolute;right:1%;top:13%;opacity:.75}b,small{display:none}footer{position:absolute;bottom:0;left:2%;width:96%;opacity:.75}}
+@media(max-width:500px){header button{padding:8px 5px;font-size:13px}b{font-size:15px}}@media(max-height:500px){header{z-index:3;top:9%}}</style><main><header><b>栗栗的風鈴島</b><div><button id=check>試音</button> <button id=sound>開啟聲音</button> <button id=reset>重玩</button></div></header><canvas width=480 height=270 id=c></canvas><footer><button id=L>◀</button><button id=R>▶</button><small>← → 移動　空白鍵跳躍　P 暫停</small><button id=jump>跳躍</button></footer></main>
+<script>
+const g=c.getContext('2d'),ink='#282040',cream='#fff5d6',gold='#ffbf39',sin=Math.sin
+function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(Math.round(x),Math.round(y),w,h)}
+function label(s,x,y,n=10,col=cream){g.font='bold '+n+'px "Noto Sans CJK TC", system-ui';g.fillStyle=col;g.textAlign='center';g.fillText(s,x,y)}
+let ac,bus,mute=false
+let meter,samples,peak=0
+const testButton=document.getElementById('check'),audioButton=document.getElementById('sound')
+function statusAudio(){
+ audioButton.textContent=mute?'取消靜音':ac?.state==='running'?'靜音':'開啟聲音'
+}
+async function audio(){
+ try{
+ if(!ac||ac.state==='closed'){
+ ac=new (window.AudioContext||window.webkitAudioContext)()
+ bus=ac.createGain();bus.gain.value=mute?0:1
+ meter=ac.createAnalyser();meter.fftSize=2048;samples=new Float32Array(meter.fftSize)
+ bus.connect(meter);meter.connect(ac.destination);ac.onstatechange=statusAudio
+ }
+ if(ac.state!=='running')await ac.resume()
+ statusAudio()
+ }catch(e){audioButton.textContent='重試聲音'}
+}
+function showLevel(){
+ if(!meter)return
+ meter.getFloatTimeDomainData(samples)
+ let level=0
+ for(let v of samples)level=Math.max(level,Math.abs(v))
+ peak=mute||ac.state!=='running'?0:Math.max(level,peak*.88)
+ for(let i=0;i<5;i++)rect(319+i*6,37-i*3,4,4+i*3,peak>[.001,.02,.05,.1,.18][i]?'#94ff91':ink)
+ if(peak>.001&&testButton.textContent==='試音中')testButton.textContent='有訊號'
+}
+function note(f,d=.1,delay=0,type='triangle',vol=.27){if(!bus||mute||ac.state==='closed')return;let o=ac.createOscillator(),v=ac.createGain(),a=ac.currentTime+delay;o.type=type;o.frequency.value=f;v.gain.setValueAtTime(vol,a);v.gain.exponentialRampToValueAtTime(.002,a+d);o.connect(v);v.connect(bus);o.start(a);o.stop(a+d)}
+function tune(...ns){ns.forEach((n,i)=>note(n,.34,i*.094))}
+let timer
+function trySound(){
+ mute=false;testButton.textContent='試音中';clearTimeout(timer)
+ timer=setTimeout(()=>{testButton.textContent=testButton.textContent==='試音中'?'重試音效':'試音'},2300)
+ audio().then(()=>{if(bus){bus.gain.value=1;tune(523,659,784,1047)}})
+}
+testButton.onclick=trySound
+audioButton.onclick=()=>{
+ if(mute||ac?.state!=='running')return trySound()
+ mute=true;bus.gain.value=0;statusAudio()
+}
+document.addEventListener('pointerup',()=>{if(ac&&ac.state!=='running'&&!mute)audio()})
+const land=[[0,219,570],[630,219,420],[1120,219,490],[1675,195,190],[1940,219,350],[2360,219,455],[225,169,100],[365,130,88],[810,165,100],[950,123,90],[1400,169,110],[1550,129,100],[2070,164,110],[2220,121,110],[2500,166,86]]
+let x,y,v,t,mode,hp,stars,bugs,shield,inv,cp,cam,grace,queue,count,keys={},fx
+function spawn(){x=cp||55;y=218;v=0;grace=queue=0;inv=70;shield=false}
+function init(){keys={};used=false;cp=t=count=cam=0;hp=3;mode='ready';spawn();inv=0;fx=[];stars=[];bugs=[425,875,1490,2110,2550].map(a=>({a,x:a}));for(let [a,b,n] of [[125,196,3],[245,151,3],[381,111,2],[575,147,3],[825,146,3],[1060,147,3],[1250,196,3],[1430,148,2],[1570,107,3],[1750,174,3],[1875,126,3],[2090,144,3],[2240,101,3],[2300,148,3],[2510,145,3]])for(let j=0;j<n;j++)stars.push({a:a+j*26,b})}
+let used=false;init();reset.onclick=init
+function press(k){let first=mode==="ready";audio();if(first)tune(523,784);if(mode==='win'||mode==='lost'){init();return}if(k==='p'){mode=mode==='play'?'pause':'play';return}mode='play';keys[k]=1;if(k==='j')queue=8}
+const map={ArrowLeft:'l',ArrowRight:'r',KeyA:'l',KeyD:'r',ArrowUp:'j',Space:'j',KeyP:'p'}
+onkeydown=e=>{let k=map[e.code];if(k){e.preventDefault();if(!e.repeat)press(k)}}
+onkeyup=e=>keys[map[e.code]]=0
+for(let [el,k] of [[L,'l'],[R,'r'],[jump,'j'],[c,'j']]){el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);press(k)};el.onlostpointercapture=()=>keys[k]=0}
+onblur=()=>{keys={};if(mode==='play')mode='pause'}
+function burst(a,b){for(let i=0;i<10;i++)fx.push([a,b,2*sin(i*5),-3+2*sin(i),20])}
+function hit(fall){if(!fall&&inv>0)return;tune(294,196,120);if(!fall&&shield){shield=false;inv=90;return}if(--hp<=0){mode='lost';return}spawn()}
+function step(){
+if(mode!=='play')return
+if(t%12===0){let i=t/12%32,f=[392,494,587,0,740,587,494,0,440,523,659,784,659,0,523,0,494,587,740,880,784,740,587,0,440,494,523,659,587,0,294,0][i];if(f)note(f,.25,0,'square',.06);if(i%4===0)note([98,147,110,131,123,98,110,147][i/4],.46)}
+t++;inv--;grace--;queue--
+if(queue>0&&grace>0){v=-8.65;queue=grace=0;tune(440,660)}
+x=Math.max(10,x+2.8*((keys.r||0)-(keys.l||0)))
+let old=y;y+=v+=.43
+for(let [a,b,w] of land)if(x>a-6&&x<a+w+6&&old<=b&&y>=b){y=b;v=0;grace=6}
+if(y>290)hit(true)
+if(x>=1220&&!cp&&y<220){cp=1220;tune(523,659,784)}
+for(let s of stars)if(!s.got&&Math.abs(x-s.a)<13&&Math.abs(y-13-s.b)<19){s.got=true;count++;burst(s.a,s.b);tune(988,1318)}
+if(!shield&&!used&&Math.abs(x-730)<17&&Math.abs(y-195)<28){used=shield=true;tune(523,784,1046)}
+for(let b of bugs){b.x=b.a+46*sin(t*.038+b.a);if(!b.dead&&Math.abs(x-b.x)<17&&y>201&&y<239){if(old<=205&&v>0){b.dead=true;v=-6;burst(x,y);tune(220,392)}else hit(false)}}
+for(let p of fx){p[0]+=p[2];p[1]+=p[3];p[3]+=.22;p[4]--}fx=fx.filter(p=>p[4])
+cam=Math.round(Math.max(0,Math.min(2335,x-142)))
+if(x>=2690){mode='win';tune(392,494,587,784,988,1175,1568)}
+}
+const fox=['...##......##..','...#o#....#o#..','...#wo####ow#..','...#oooooooO#..','..#ooooOooooo#.','..#ooo#ooo#oo#.','w.#www#www#ww#.','ww#wwww#wwwww#.','owO##wwwwww##..','Ooobbbbbbbbb...','.Obb#oowwo#....','bb.O#oowwo#....','....#OoooO#....','....##...##....']
+function sprite(rows,a,b,p){rows.forEach((r,j)=>[...r].forEach((s,i)=>{if(p[s])rect(a+i*2,b+j*2,2,2,p[s])}))}
+function draw(){
+let sky=g.createLinearGradient(0,0,0,220);sky.addColorStop(0,'#478fdb');sky.addColorStop(.64,'#95e2ed');sky.addColorStop(1,'#fff1ba');rect(0,0,480,270,sky)
+for(let j=-24;j<=24;j++){let w=Math.round(Math.sqrt(576-j*j));rect(369-w,65+j,w*2,1,'#fff3ae')}
+for(let i=0;i<10;i++){let a=i*135-70-cam*.16,b=47+i*37%72;for(let [u,h,w] of [[0,7,80],[12,15,51],[23,23,24],[88,5,14]])rect(a+u,b-h,w,h,'#fffbee')}
+for(let k=0;k<2;k++)for(let i=0;i<480;i+=3){let z=i+cam*(.24+k*.22),b=154+33*k+23*sin(z*.025)+12*sin(z*.047);rect(i,b,3,160,k?'#489ea5':'#72c1ca')}
+g.save();g.translate(-cam,0)
+for(let i=0;i<90;i++){let a=i*36;rect(a,228+6*sin(i+t*.04),23,3,'#7bdadc')}
+for(let [a,b,w] of land){
+let h=b>=195?90:16
+rect(a,b,w,h,ink);rect(a+2,b+3,w-4,h-5,'#995575')
+for(let j=0;j<w-17;j+=16){rect(a+j+3,b+10,13,6,'#c27973');if(h>20){rect(a+j+4,b+22+j%13,9,6,'#73466b');rect(a+j+6,b+40,7,4,'#db8573')}}
+rect(a,b,w,9,'#248c72');rect(a,b,w,4,'#bdf470')
+for(let j=6;j<w-5;j+=13){rect(a+j,b+4,6,4+j%7,'#59c968');if(j%5===1){rect(a+j,b-6,2,6,'#328e6f');rect(a+j-2,b-9,6,5,j%3?cream:'#ff8090')}}
+}
+for(let a of [1220,2690]){let h=a===1220?55:93;rect(a,219-h,5,h,ink);rect(a-7,219-h,46,6,ink);rect(a+20,224-h,2,12,ink);rect(a+14,236-h,14,12,cp||a>2000?gold:cream);rect(a+11,246-h,20,4,'#ff9045');rect(a+19,251-h,4,4,ink)}
+for(let s of stars)if(!s.got){let a=s.a,b=s.b+2*sin(t*.08+a);for(let j=-7;j<=7;j++){let w=7-Math.abs(j);rect(a-w,b+j,2*w+1,1,w<3?cream:gold)}rect(a-2,b-3,3,5,cream)}
+if(!used){rect(720,184,20,20,ink);rect(722,186,16,16,'#35eaff');label('♥',730,199,13,ink)}
+for(let b of bugs)if(!b.dead)sprite(['.#.......#.','..#######..','.#########.','##ww###ww##','##wr###rw##','###########','.##.....##.'],b.x-11,205,{w:cream,'#':ink,r:'#fe5264'})
+if(shield){g.strokeStyle='#afffff';g.lineWidth=2;g.beginPath();g.arc(x,y-14,21,0,7);g.stroke()}
+if(inv<=0||t%6<4){g.save();g.translate(Math.round(x),Math.round(y));if(keys.l)g.scale(-1,1);sprite(fox,-17,-28-(grace>0&&(keys.r||keys.l)?Math.round(1+sin(t*.5)):0),{'#':ink,w:cream,o:'#ff8b30',O:'#d85132',b:'#245aff'});g.restore()}
+for(let p of fx)rect(p[0],p[1],3,3,gold)
+g.restore()
+rect(9,9,130,22,ink);label('♥'.repeat(hp),34,24,13,'#ff7988');label('◆ '+count+' / '+stars.length,96,24,11,gold)
+rect(358,9,112,22,ink);label('1-1　晨光海岸',414,24,11)
+rect(151,18,195,4,ink);rect(151,18,x/2690*195,4,gold)
+if(mode!=='play'){rect(103,65,274,89,ink);rect(107,69,266,2,gold);label(({ready:'栗栗的風鈴島',pause:'暫停中',win:'風鈴響了！',lost:'再挑戰一次'})[mode],240,102,23,gold);label(mode==='win'?'通關成功　◆ '+count+' / '+stars.length:mode==='ready'?'收集晶石，跳踩刺球，敲響終點風鈴':'晨光海岸　1-1',240,124,11);label(mode==='ready'?'按方向鍵或點畫面開始':mode==='pause'?'按 P 或點畫面繼續':'按空白鍵或點畫面重玩',240,143,10,'#7de5e6')}
+}
+let last=0,acc=0
+function loop(now){acc+=Math.min(80,now-last);last=now;while(acc>=1000/60){step();acc-=1000/60}draw();showLevel();requestAnimationFrame(loop)}requestAnimationFrame(loop)
+</script></html>
